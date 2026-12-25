@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gece Sürüşü</title>
+<meta name="description" content="Karlı bir otoyolda bitmeyen gece sürüşü. Tarayıcıda oyna ya da Windows için indir.">
+<meta property="og:title" content="Gece Sürüşü">
+<meta property="og:description" content="Karlı bir otoyolda bitmeyen gece sürüşü.">
+<meta property="og:image" content="medya/yol.jpg">
+<meta name="theme-color" content="#0b111c">
+<link rel="icon" href="medya/ikon.png">
+<style>
+:root{--gece:#0b111c;--asfalt:#191d27;--tabela:#0d5a38;--cizgi:#ffd84a;--kar:#e6ecf5;--sis:#9fadc4;
+ --yol:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--ic:clamp(18px,5vw,72px)}
+*{box-sizing:border-box}
+html{background:var(--gece);color:var(--kar);font:18px/1.55 var(--yol);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+video,img{display:block;width:100%;image-rendering:pixelated}
+:focus-visible{outline:3px solid var(--cizgi);outline-offset:3px}
+.dugme{display:inline-flex;align-items:center;min-height:54px;padding:8px 26px;font-weight:700;font-size:20px;text-decoration:none;border:3px solid var(--cizgi);border-radius:6px}
+.dolu{background:var(--cizgi);color:#14120a}.dolu:hover{background:#fff;border-color:#fff}
+.bos{background:#0b111cb8;color:var(--kar)}.bos:hover{background:var(--cizgi);color:#14120a}
+/* giriş */
+.giris{position:relative;min-height:min(100svh,900px);display:grid;align-items:start;overflow:hidden}
+.giris video{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 60%}
+.giris::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b111ce0,#0b111c70 38%,#0b111c00 60%,#0b111c 100%)}
+.giris div{position:relative;z-index:1;padding:clamp(28px,6vh,64px) var(--ic) 0}
+h1{font-size:clamp(56px,12.5vw,168px);line-height:.88;letter-spacing:-.02em;font-weight:700}
+.giris p{font-size:clamp(19px,2.2vw,26px);max-width:30ch;margin:16px 0 22px}
+.sec{display:flex;flex-wrap:wrap;gap:12px}
+/* tabela başlık */
+.tabela{display:inline-block;background:var(--tabela);border:3px solid #eaf3ec;outline:4px solid var(--tabela);border-radius:8px;padding:10px 24px 11px;font-size:clamp(28px,4.4vw,48px);line-height:1.1;font-weight:700}
+section{padding:clamp(56px,9vw,120px) var(--ic)}
+/* tuşlar */
+.tuslar{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,2.1fr);gap:clamp(20px,4vw,56px);margin-top:36px;align-items:center}
+.liste{display:grid;gap:6px}
+.liste button{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:center;text-align:left;font:inherit;color:var(--sis);background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
+.liste kbd,.tum kbd{font:700 22px/1 var(--yol);display:grid;place-items:center;height:50px;border-radius:8px;background:#2a303e;color:var(--kar);box-shadow:0 5px 0 #11151e}
+.liste b{display:block;color:var(--kar);font-size:21px;line-height:1.25}
+.liste button:hover{background:#ffffff0d}
+.liste [aria-pressed=true]{background:#ffffff14}
+.liste [aria-pressed=true] kbd{background:var(--cizgi);color:#14120a;transform:translateY(4px);box-shadow:0 1px 0 #8a7420}
+.ekran{border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.ekran video{height:100%;object-fit:cover}
+.tum{display:flex;flex-wrap:wrap;gap:14px 26px;margin:44px 0 0;padding:0;list-style:none;color:var(--sis)}
+.tum li{display:flex;align-items:center;gap:10px}
+.tum kbd{font-size:16px;height:34px;min-width:34px;padding:0 9px;box-shadow:0 3px 0 #11151e}
+/* indir: asfalt */
+.asfalt{background:var(--asfalt);position:relative}
+.asfalt::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,var(--cizgi) 0 70px,transparent 70px 130px)}
+.iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(32px,6vw,90px);margin-top:36px}
+h3{font-size:27px;line-height:1.2;margin-bottom:10px}
+.iki p{color:#c0cadb;max-width:52ch;margin-bottom:16px}
+.iki .dugme{margin:6px 0 18px}
+.iki code{font:inherit;color:var(--cizgi)}
+footer{padding:34px var(--ic) 44px;color:var(--sis);font-size:16px}
+@media (max-width:760px){.tuslar{grid-template-columns:1fr}.ekran{order:-1;position:sticky;top:8px;z-index:2}.giris video{object-position:42% 60%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="giris">
+ <video src="medya/yol.mp4" poster="medya/yol.jpg" autoplay muted loop playsinline aria-label="Oyundan görüntü: karlı gece otoyolunda araç içinden sürüş"></video>
+ <div>
+  <h1>Gece<br>Sürüşü</h1>
+  <p>Karlı otoyol, açık radyo, bitmeyen yol. Yarış yok, acele yok.</p>
+  <nav class="sec" aria-label="Oyna"><a class="dugme dolu" href="oyun/index.html">Tarayıcıda oyna</a><a class="dugme bos" href="#indir">Windows için indir</a></nav>
+ </div>
+</header>
+
+<section id="tuslar">
+ <h2 class="tabela">Bir tuşa bas</h2>
+ <div class="tuslar">
+  <div class="liste">
+   <button data-k="KeyX" data-v="egzoz" aria-pressed="true"><kbd>X</kbd><span><b>Egzoz patlat</b>Dış kameradan alevi gör</span></button>
+   <button data-k="KeyE" data-v="kola" aria-pressed="false"><kbd>E</kbd><span><b>Kola iç</b>Kutu bitince nitro açılır</span></button>
+   <button data-k="KeyQ" data-v="sigara" aria-pressed="false"><kbd>Q</kbd><span><b>Sigara yak</b>Tekrar basınca nefes çeker</span></button>
+   <button data-k="Digit1" data-v="bak" aria-pressed="false"><kbd>1</kbd><span><b>Etrafa bak</b>1 sola, 2 aynaya, 3 sağa</span></button>
+  </div>
+  <div class="ekran"><video id="klip" src="medya/egzoz.mp4" poster="medya/egzoz.jpg" muted loop playsinline preload="metadata" aria-label="Seçilen hareketin oyun görüntüsü"></video></div>
+ </div>
+ <ul class="tum">
+  <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> sürüş</li><li><kbd>Boşluk</kbd> korna</li><li><kbd>R</kbd> radyo kanalı</li><li><kbd>T</kbd> sonraki şarkı</li><li><kbd>C</kbd> kamera</li><li><kbd>F</kbd> uzun far</li><li><kbd>P</kbd> menü</li>
+ </ul>
+</section>
+
+<section id="indir" class="asfalt">
+ <h2 class="tabela">Yola çık</h2>
+ <div class="iki">
+  <div>
+   <h3>Windows 10 ve 11</h3>
+   <p>Kurulum yok. Zip'i bir klasöre çıkar, <code>GeceSurusu.exe</code> dosyasını aç. İnternetsiz de çalışır.</p>
+   <a class="dugme dolu" href="indir/GeceSurusu.zip" download>İndir (186 KB)</a>
+   <p>Program imzalı olmadığı için Windows "bilinmeyen yayımcı" uyarısı gösterebilir. Dosyayı yalnızca bu sayfadan indirdiysen aç.</p>
+  </div>
+  <div>
+   <h3>Telefon ve diğer bilgisayarlar</h3>
+   <p>Tarayıcıda açılır, telefonda dokunmatik düğmeler kendiliğinden gelir. Dik tutunca reel gibi, yan tutunca geniş görünür.</p>
+   <a class="dugme bos" href="oyun/index.html">Tarayıcıda oyna</a>
+   <h3>Kasete kendi şarkıların</h3>
+   <p>Menüden müzik dosyalarını seç, radyoda çalsın. Dosyalar cihazından çıkmaz. Windows sürümünde şarkıları <code>muzik</code> klasörüne atarsan hep orada kalır.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Oyunda sigara içilen sahneler var. Gerçek trafikte yavaş sür, kemerini tak.</footer>
+<script>
+const klip=document.getElementById("klip"),dg=[...document.querySelectorAll(".liste button")];
+const az=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(az)document.querySelectorAll("video").forEach(v=>{v.autoplay=false;v.pause();v.controls=true});
+function sec(b){dg.forEach(x=>x.setAttribute("aria-pressed",x===b));const v="medya/"+b.dataset.v;klip.poster=v+".jpg";klip.src=v+".mp4";klip.play().catch(()=>{})}
+dg.forEach(b=>b.onclick=()=>sec(b));
+addEventListener("keydown",e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const b=dg.find(b=>b.dataset.k===e.code);if(b)sec(b)});
+if(!az)new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting?klip.play().catch(()=>{}):klip.pause()),{threshold:.2}).observe(klip);
+</script>
+</body>
+</html>
